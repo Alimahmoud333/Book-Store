@@ -1,40 +1,46 @@
+import libraryBg from "../assets/library-bg1.jpg";
+
 export default function AuthLayout({ title, subtitle, children }) {
   return (
     <div
       className="d-flex align-items-center justify-content-center"
       style={{
-        minHeight: "60vh",
-       
+        minHeight: "100vh",
+        border: "solid 20px black",
+        backgroundImage: `url(${libraryBg})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        padding: "20px",
       }}>
       <div
-        className="book-card shadow-lg "
+        className="book-card shadow-lg"
         style={{
-          background: "#683210",
+          background: "rgba(104, 50, 16, 0.95)",
           color: "#fff",
           borderRadius: "12px",
           padding: "2rem",
           width: "400px",
           position: "relative",
           border: "4px solid #333",
-          boxShadow: "inset 0 0 10px #000, 5px 5px 15px rgba(0,0,0,0.6)",
+          backdropFilter: "blur(4px)",
+          boxShadow: "inset 0 0 10px #000, 5px 5px 20px rgba(0,0,0,0.7)",
         }}>
-        {/* spine effect */}
         <div
           style={{
             position: "absolute",
             left: "-12px",
-            top: "0",
-            bottom: "0",
+            top: 0,
+            bottom: 0,
             width: "20px",
             background: "linear-gradient(to right,#444,#222)",
             borderTopLeftRadius: "12px",
             borderBottomLeftRadius: "12px",
-            boxShadow: "inset -2px 0 5px rgba(0,0,0,0.7)",
-          }}></div>
+          }}
+        />
 
-        <h2 className="fw-bold mb-2 text-center">{title}</h2>
-        <p className="text-white text-center">{subtitle}</p>
-        {/* <hr style={{ borderColor: "#444" }} /> */}
+        <h2 className="fw-bold text-center">{title}</h2>
+        <p className="text-center">{subtitle}</p>
 
         {children}
       </div>
